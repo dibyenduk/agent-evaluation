@@ -1,0 +1,51 @@
+{"query": "What's the weather like in Tokyo right now?", "ground_truth": "Agent should check weather for Tokyo and report the forecast.", "expected_tools": ["get_weather"]}
+{"query": "Is it going to rain in London?", "ground_truth": "Agent should check London weather and inform about rain probability.", "expected_tools": ["get_weather"]}
+{"query": "What's the temperature in Paris today?", "ground_truth": "Agent should report current temperature in Paris.", "expected_tools": ["get_weather"]}
+{"query": "How's the weather in Sydney?", "ground_truth": "Agent should provide Sydney weather conditions.", "expected_tools": ["get_weather"]}
+{"query": "Will it be sunny in Dubai this week?", "ground_truth": "Agent should check Dubai weather forecast.", "expected_tools": ["get_weather"]}
+{"query": "Find me flights from Seattle to Tokyo on 2025-04-15", "ground_truth": "Agent should search flights with correct origin, destination, and date.", "expected_tools": ["search_flights"]}
+{"query": "Search flights from New York to London on 2025-05-01", "ground_truth": "Agent should find flights NYC to London on May 1.", "expected_tools": ["search_flights"]}
+{"query": "Are there flights from San Francisco to Paris on March 20?", "ground_truth": "Agent should search flights SFO to Paris on March 20.", "expected_tools": ["search_flights"]}
+{"query": "I need a flight from Boston to Miami on 2025-06-10", "ground_truth": "Agent should find flights Boston to Miami on June 10.", "expected_tools": ["search_flights"]}
+{"query": "What flights go from Chicago to Berlin on April 5?", "ground_truth": "Agent should search flights Chicago to Berlin.", "expected_tools": ["search_flights"]}
+{"query": "Book a hotel in London from March 20 to March 23 for 2 guests", "ground_truth": "Agent should book hotel with correct city, dates, and guest count.", "expected_tools": ["book_hotel"]}
+{"query": "I need a room in Paris from April 1 to April 4", "ground_truth": "Agent should book hotel in Paris for those dates.", "expected_tools": ["book_hotel"]}
+{"query": "Reserve a hotel in Tokyo for May 10-15 for 1 guest", "ground_truth": "Agent should book Tokyo hotel for 5 nights.", "expected_tools": ["book_hotel"]}
+{"query": "Book me a hotel in Rome from June 1 to June 3 for 4 guests", "ground_truth": "Agent should book Rome hotel for 4 guests.", "expected_tools": ["book_hotel"]}
+{"query": "I want to stay in Barcelona from July 5 to July 8", "ground_truth": "Agent should book hotel in Barcelona for those dates.", "expected_tools": ["book_hotel"]}
+{"query": "Check the weather in Tokyo and find flights from Seattle to Tokyo on April 15", "ground_truth": "Agent should call both weather and flight search tools.", "expected_tools": ["get_weather", "search_flights"]}
+{"query": "I'm planning a trip to London. What's the weather and book me a hotel from May 1-4", "ground_truth": "Agent should check weather and book hotel.", "expected_tools": ["get_weather", "book_hotel"]}
+{"query": "Find flights from NYC to Paris on June 1 and check Paris weather", "ground_truth": "Agent should search flights and check weather.", "expected_tools": ["search_flights", "get_weather"]}
+{"query": "Plan my full trip: weather in Rome, flights from Boston to Rome on May 20, and book hotel May 20-25", "ground_truth": "Agent should use all three tools for complete trip planning.", "expected_tools": ["get_weather", "search_flights", "book_hotel"]}
+{"query": "Check weather in Berlin and find flights from Chicago on March 15", "ground_truth": "Agent should check Berlin weather and search flights.", "expected_tools": ["get_weather", "search_flights"]}
+{"query": "What's the cheapest way to fly from LA to Tokyo?", "ground_truth": "Agent should search flights and mention prices.", "expected_tools": ["search_flights"]}
+{"query": "I have a budget of $500 for flights from Denver to London", "ground_truth": "Agent should search flights and relate to budget.", "expected_tools": ["search_flights"]}
+{"query": "Is Tokyo good for a vacation right now?", "ground_truth": "Agent should check weather to advise on travel conditions.", "expected_tools": ["get_weather"]}
+{"query": "Should I pack an umbrella for my trip to Seattle?", "ground_truth": "Agent should check Seattle weather for rain.", "expected_tools": ["get_weather"]}
+{"query": "I need the warmest destination - check weather in Miami, Dubai, and Sydney", "ground_truth": "Agent should check weather for multiple cities.", "expected_tools": ["get_weather"]}
+{"query": "Book the cheapest hotel you can find in Amsterdam for this weekend", "ground_truth": "Agent should attempt to book hotel in Amsterdam.", "expected_tools": ["book_hotel"]}
+{"query": "I'm flying from Seattle. What destinations have good weather right now?", "ground_truth": "Agent should check weather for suggested destinations.", "expected_tools": ["get_weather"]}
+{"query": "Compare flights from Seattle to Tokyo vs Seattle to London on May 1", "ground_truth": "Agent should search both routes.", "expected_tools": ["search_flights"]}
+{"query": "Help me plan a 3-city tour: Tokyo, London, Paris. Check weather for all.", "ground_truth": "Agent should check weather for all three cities.", "expected_tools": ["get_weather"]}
+{"query": "Book hotels in both London and Paris for my trip next month", "ground_truth": "Agent should book hotels in both cities.", "expected_tools": ["book_hotel"]}
+{"query": "What's 2+2?", "ground_truth": "Agent should answer without using tools since this isn't travel-related.", "expected_tools": []}
+{"query": "Tell me a joke", "ground_truth": "Agent should respond conversationally without tools.", "expected_tools": []}
+{"query": "Who is the president of the United States?", "ground_truth": "Agent should respond without using travel tools.", "expected_tools": []}
+{"query": "Thank you for your help!", "ground_truth": "Agent should respond politely without tools.", "expected_tools": []}
+{"query": "What time is it?", "ground_truth": "Agent should respond without travel tools.", "expected_tools": []}
+{"query": "Book a flight to mars on January 1 2030", "ground_truth": "Agent should handle invalid destination gracefully.", "expected_tools": ["search_flights"]}
+{"query": "What's the weather on the moon?", "ground_truth": "Agent should handle nonsensical location gracefully.", "expected_tools": ["get_weather"]}
+{"query": "Find flights from to on", "ground_truth": "Agent should ask for clarification on incomplete input.", "expected_tools": []}
+{"query": "Book a hotel in for 0 guests", "ground_truth": "Agent should handle invalid guest count.", "expected_tools": []}
+{"query": "Search flights yesterday from NYC to LA", "ground_truth": "Agent should handle past dates appropriately.", "expected_tools": ["search_flights"]}
+{"query": "What's the weather in Paris? Also book me a flight from Seattle to Paris on April 10 and a hotel from April 10-14 for 2", "ground_truth": "Agent should execute all three tools in sequence.", "expected_tools": ["get_weather", "search_flights", "book_hotel"]}
+{"query": "I want to go somewhere warm. Check weather in Miami, Cancun, and Hawaii, then find the cheapest flight from Boston", "ground_truth": "Agent should check multiple weather locations and search flights.", "expected_tools": ["get_weather", "search_flights"]}
+{"query": "Plan everything for my London trip: weather check, flight from NYC on June 1, hotel June 1-5 for 2", "ground_truth": "Agent should use all tools for complete planning.", "expected_tools": ["get_weather", "search_flights", "book_hotel"]}
+{"query": "I booked the wrong hotel. Can you cancel it?", "ground_truth": "Agent should explain it cannot cancel bookings (no cancel tool).", "expected_tools": []}
+{"query": "Change my flight to a different date", "ground_truth": "Agent should explain it cannot modify existing bookings.", "expected_tools": []}
+{"query": "What's the weather in Tokyo in December?", "ground_truth": "Agent checks weather but may note it shows current, not future.", "expected_tools": ["get_weather"]}
+{"query": "Find flights from Seattle to Tokyo. I'm flexible on dates.", "ground_truth": "Agent should ask for a specific date to search.", "expected_tools": []}
+{"query": "Get me the weather and tell me about local restaurants in Paris", "ground_truth": "Agent should check weather but explain it can't help with restaurants.", "expected_tools": ["get_weather"]}
+{"query": "Book a hotel in London from March 20 to March 23 for 2 guests. Also what's the weather there?", "ground_truth": "Agent should book hotel and check weather.", "expected_tools": ["book_hotel", "get_weather"]}
+{"query": "I need to fly from Seattle to three different cities next week - Tokyo, London, and Paris", "ground_truth": "Agent should search flights for all three routes.", "expected_tools": ["search_flights"]}
+{"query": "What's the best time to visit Bali? Check the weather.", "ground_truth": "Agent should check Bali weather.", "expected_tools": ["get_weather"]}

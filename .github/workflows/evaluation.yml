@@ -1,0 +1,124 @@
+name: Agent Evaluation Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'data/**'
+  workflow_dispatch:
+    inputs:
+      eval_type:
+        description: 'Evaluation type to run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - builtin
+          - custom
+          - golden
+      regenerate_responses:
+        description: 'Regenerate agent responses before evaluating'
+        required: false
+        default: true
+        type: boolean
+
+env:
+  AZURE_AI_PROJECT_ENDPOINT: ${{ secrets.AZURE_AI_PROJECT_ENDPOINT }}
+  AZURE_AI_MODEL_DEPLOYMENT_NAME: ${{ secrets.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+
+jobs:
+  generate-responses:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.inputs.regenerate_responses != 'false' }}
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Generate Agent Responses
+        run: python scripts/02_generate_responses.py --dataset both
+
+      - name: Upload generated responses
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-data
+          path: evaluation_results/
+          retention-days: 30
+
+  evaluate:
+    runs-on: ubuntu-latest
+    needs: [generate-responses]
+    if: ${{ always() && (needs.generate-responses.result == 'success' || needs.generate-responses.result == 'skipped') }}
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download generated responses
+        if: ${{ needs.generate-responses.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: evaluation-data
+          path: evaluation_results/
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # Eval scripts reuse existing eval definitions (stored in eval_config.json).
+      # On first run or if evals were deleted, they auto-create new definitions.
+      - name: Run Built-in Evaluators
+        if: ${{ github.event.inputs.eval_type == 'all' || github.event.inputs.eval_type == 'builtin' || github.event_name == 'push' }}
+        run: python scripts/03_run_builtin_eval.py
+
+      - name: Run Custom Evaluators
+        if: ${{ github.event.inputs.eval_type == 'all' || github.event.inputs.eval_type == 'custom' || github.event_name == 'push' }}
+        run: python scripts/04_run_custom_eval.py
+
+      - name: Run Golden Dataset Evaluation
+        if: ${{ github.event.inputs.eval_type == 'all' || github.event.inputs.eval_type == 'golden' }}
+        run: python scripts/05_run_golden_eval.py
+
+      - name: Upload evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-results
+          path: evaluation_results/
+          retention-days: 30

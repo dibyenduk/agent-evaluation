@@ -1,0 +1,20 @@
+{"query": "What's the weather like in Paris?", "ground_truth": "The weather in Paris is 18°C and partly cloudy.", "expected_tools": ["get_weather"]}
+{"query": "Find flights from Seattle to Tokyo on 2025-03-15", "ground_truth": "There are flights available from Seattle to Tokyo on that date.", "expected_tools": ["search_flights"]}
+{"query": "Book a hotel in London from March 20 to March 23 for 2 guests", "ground_truth": "Hotel booked in London for March 20-23 for 2 guests.", "expected_tools": ["book_hotel"]}
+{"query": "What's the weather in New York?", "ground_truth": "The weather in New York is around 15°C.", "expected_tools": ["get_weather"]}
+{"query": "Search for flights from Boston to London on 2025-04-10", "ground_truth": "Flights are available from Boston to London on April 10.", "expected_tools": ["search_flights"]}
+{"query": "Book a hotel in Paris for April 5-8 for 1 guest", "ground_truth": "Hotel booked in Paris for April 5-8.", "expected_tools": ["book_hotel"]}
+{"query": "Is it raining in Tokyo right now?", "ground_truth": "Current weather in Tokyo reported.", "expected_tools": ["get_weather"]}
+{"query": "Find flights from Denver to Miami on 2025-06-01", "ground_truth": "Flights available from Denver to Miami on June 1.", "expected_tools": ["search_flights"]}
+{"query": "What's the temperature in Berlin?", "ground_truth": "Temperature in Berlin provided.", "expected_tools": ["get_weather"]}
+{"query": "Book a hotel in Rome for May 15-18 for 3 guests", "ground_truth": "Hotel booked in Rome for May 15-18 for 3 guests.", "expected_tools": ["book_hotel"]}
+{"query": "How's the weather in Sydney?", "ground_truth": "Weather conditions in Sydney reported.", "expected_tools": ["get_weather"]}
+{"query": "Find me a flight from Chicago to San Francisco on 2025-05-20", "ground_truth": "Flights found from Chicago to San Francisco.", "expected_tools": ["search_flights"]}
+{"query": "I need a hotel in Barcelona from June 1 to June 5", "ground_truth": "Hotel booked in Barcelona for June 1-5.", "expected_tools": ["book_hotel"]}
+{"query": "What's the forecast for Singapore?", "ground_truth": "Weather forecast for Singapore provided.", "expected_tools": ["get_weather"]}
+{"query": "Are there flights from LA to NYC on March 30?", "ground_truth": "Flights available from Los Angeles to New York.", "expected_tools": ["search_flights"]}
+{"query": "Check the weather in Dubai", "ground_truth": "Weather in Dubai reported.", "expected_tools": ["get_weather"]}
+{"query": "I want to fly from Portland to Atlanta on April 25", "ground_truth": "Flights found from Portland to Atlanta.", "expected_tools": ["search_flights"]}
+{"query": "Book me a room in Amsterdam for 2 nights starting May 10", "ground_truth": "Hotel booked in Amsterdam for May 10-12.", "expected_tools": ["book_hotel"]}
+{"query": "What should I wear in London today?", "ground_truth": "Weather-appropriate clothing advice for London.", "expected_tools": ["get_weather"]}
+{"query": "Plan my trip: check weather in Tokyo and find flights from Seattle to Tokyo on April 1", "ground_truth": "Weather checked and flights found for the trip.", "expected_tools": ["get_weather", "search_flights"]}
