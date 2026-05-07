@@ -1,0 +1,110 @@
+[
+  {
+    "query": "What's the weather like in Tokyo today?",
+    "expected_tool": "get_weather",
+    "expected_parameters": {
+      "city": "Tokyo"
+    },
+    "ground_truth": "Current weather conditions in Tokyo with temperature and description",
+    "category": "weather_simple"
+  },
+  {
+    "query": "Find me flights from New York to London on March 15, 2025",
+    "expected_tool": "search_flights",
+    "expected_parameters": {
+      "origin": "New York",
+      "destination": "London",
+      "date": "2025-03-15"
+    },
+    "ground_truth": "List of available flights from New York to London on the specified date with prices",
+    "category": "flights_simple"
+  },
+  {
+    "query": "Search for hotels in Paris for 3 nights starting April 1",
+    "expected_tool": "search_hotels",
+    "expected_parameters": {
+      "city": "Paris",
+      "checkin": "2025-04-01",
+      "nights": 3
+    },
+    "ground_truth": "Available hotels in Paris with nightly rates and ratings",
+    "category": "hotels_simple"
+  },
+  {
+    "query": "I'm planning a trip to Barcelona. What's the weather there and find me hotels for 5 nights from June 10?",
+    "expected_tool": "get_weather,search_hotels",
+    "expected_parameters": {
+      "city": "Barcelona",
+      "checkin": "2025-06-10",
+      "nights": 5
+    },
+    "ground_truth": "Weather conditions in Barcelona plus available hotel options for the specified dates",
+    "category": "multi_tool"
+  },
+  {
+    "query": "What's the temperature in an invalid city like Xyzabc123?",
+    "expected_tool": "get_weather",
+    "expected_parameters": {
+      "city": "Xyzabc123"
+    },
+    "ground_truth": "Error message indicating the city was not found or weather data is unavailable",
+    "category": "error_handling"
+  },
+  {
+    "query": "Find flights from Sydney to Tokyo on December 25 and also check the weather in Tokyo",
+    "expected_tool": "search_flights,get_weather",
+    "expected_parameters": {
+      "origin": "Sydney",
+      "destination": "Tokyo",
+      "date": "2025-12-25",
+      "city": "Tokyo"
+    },
+    "ground_truth": "Available flights from Sydney to Tokyo on Dec 25 plus current Tokyo weather",
+    "category": "multi_tool"
+  },
+  {
+    "query": "Search hotels in Rome with a budget under $150 per night for 2 nights from May 5",
+    "expected_tool": "search_hotels",
+    "expected_parameters": {
+      "city": "Rome",
+      "checkin": "2025-05-05",
+      "nights": 2
+    },
+    "ground_truth": "Hotels in Rome within budget showing nightly rates and star ratings",
+    "category": "hotels_with_constraint"
+  },
+  {
+    "query": "What's the best time to visit Bali based on weather?",
+    "expected_tool": "get_weather",
+    "expected_parameters": {
+      "city": "Bali"
+    },
+    "ground_truth": "Current weather in Bali with general travel advice based on conditions",
+    "category": "weather_advisory"
+  },
+  {
+    "query": "I need a flight from Chicago to Miami tomorrow",
+    "expected_tool": "search_flights",
+    "expected_parameters": {
+      "origin": "Chicago",
+      "destination": "Miami",
+      "date": "tomorrow"
+    },
+    "ground_truth": "Available flights from Chicago to Miami for the next day with times and prices",
+    "category": "flights_relative_date"
+  },
+  {
+    "query": "Help me plan a complete trip to Berlin - I need weather info, a flight from Boston on July 1, and hotel for 4 nights",
+    "expected_tool": "get_weather,search_flights,search_hotels",
+    "expected_parameters": {
+      "city": "Berlin",
+      "origin": "Boston",
+      "destination": "Berlin",
+      "date": "2025-07-01",
+      "checkin": "2025-07-01",
+      "nights": 4
+    },
+    "ground_truth": "Complete trip plan with Berlin weather, flight options from Boston, and hotel recommendations",
+    "category": "full_trip_planning"
+  }
+]

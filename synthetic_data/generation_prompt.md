@@ -44,7 +44,7 @@ Return one JSON object per line (JSONL format) with fields: query, expected_tool
 
 1. Go to your Foundry project → **Data** → **Synthetic data**
 2. Select **Generate with seed data**
-3. Upload `seed_data.jsonl` as the seed dataset (10 examples)
+3. Upload `seed_data.json` as the seed dataset (10 examples)
 4. Paste the system prompt above into the generation instructions
 5. Set the number of items to generate (recommended: 50-200)
 6. Select your model (gpt-4o recommended for quality)
